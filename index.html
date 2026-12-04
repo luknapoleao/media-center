@@ -314,7 +314,8 @@ const T = {
   }
 };
 
-const S = { lang: /^de\b/i.test(navigator.language) ? 'de' : 'en', tipo: '', size: '', loc: '', delivs: new Set(), data: null, slots: new Set(), mes: null };
+const QLANG = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+const S = { lang: /^(de|en)/.test(QLANG) ? QLANG.slice(0, 2) : (/^de\b/i.test(navigator.language) ? 'de' : 'en'), tipo: '', size: '', loc: '', delivs: new Set(), data: null, slots: new Set(), mes: null };
 const M = { data: null, slots: new Set() };
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
