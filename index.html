@@ -22,7 +22,9 @@
   .hero .wrap{padding-bottom:0;position:relative;z-index:1}
   .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
   .lockup{display:flex;align-items:center;gap:12px;font-weight:700}
+  .lockup{white-space:nowrap}
   .lockup .mc{font-size:20px;letter-spacing:.5px}
+  @media(max-width:420px){.lockup{gap:8px}.lockup .mc{font-size:16px}.lockup .ctor{font-size:13px}.lang button{padding:6px 9px}}
   .lockup .x{color:#8fb3e6;font-weight:400}
   .lockup .ctor{font-size:15px;font-weight:600;letter-spacing:.2px;display:flex;align-items:center;gap:6px}
   .lockup .ctor::before{content:"";width:9px;height:9px;background:var(--red);display:inline-block}
