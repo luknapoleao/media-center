@@ -192,15 +192,16 @@
     </div>
     <label class="f" for="team" data-t="teamL"></label>
     <input type="text" id="team" maxlength="120">
+    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
   </section>
   <div class="rodape">Media Center × Constructor University</div>
 </main>
 
 <section class="card ok" id="ok">
-  <div class="ic">↗</div>
+  <div class="ic">✓</div>
   <h3 data-t="okH"></h3>
   <p id="okP" data-t="okP"></p>
-  <a class="btn" id="okLink" target="_blank" rel="noopener" data-t="okBtn"></a>
+  <a class="btn" id="okLink" target="_blank" rel="noopener" data-t="okBtn" style="display:none"></a>
   <p style="margin-top:18px"><button class="link" id="back" data-t="okBack"></button></p>
 </section>
 </div>
@@ -229,6 +230,9 @@
 // ---------- config: Microsoft Form + published Outlook calendar ----------
 const FORM_ID = 'X8S0YyCLME6Fqt3P5RrdvO9PdRv0UjpKqYAP_AR8jMRUMkU3M0VaWjNDQkk1OEdDT0xEMzQ0WTRVMi4u';
 const FORM_URL = 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx';
+// Requests go straight to this Apps Script web app, which emails them to the Power Automate flow
+// "Media Center - Booking requests (web page)". The Microsoft Form is only the fallback if sending fails.
+const SUBMIT_URL = 'https://script.google.com/macros/s/AKfycbznbbCHGzOsNHjVZW3mVHezfYOvu3tC4WjYCnTmPoxAV6Vyl_euXqbbE7E4X-BvWh8/exec';
 const SCHEDULE_URL = 'https://outlook.office365.com/owa/calendar/48f9d88179fa4fdd8535f3847a405ba9@constructor.org/c5fcabe8ca9c41ea984ee246c6deb0f010009343853275809352/calendar.html';
 const Q = {
   lang: 'r3b5c804354d849dfa5e7e3ee922b5f6e', name: 'rb009d76a593043af974cebf0aaad90cb', email: 'r534b97aa80c942eeaec7e00071870f87',
@@ -276,17 +280,17 @@ const T = {
     lgFree: 'available to request', lgShort: 'short notice', sched: 'See Media Center schedule ↗', change: 'Change',
     altL: 'Alternative date', opt: '(optional)', s4: 'About the project', titleL: 'Project / event title',
     descL: 'Description', descS: '(what will be recorded, format, people involved)', delivL: 'Deliverables',
-    deadL: 'Delivery deadline', linkL: 'Link to script or briefing', notesL: 'Anything else?', filesH: '📎 <b>Briefing files</b> (script, presentation, references)? You can attach them on the next screen, in the Microsoft form.',
+    deadL: 'Delivery deadline', linkL: 'Link to script or briefing', notesL: 'Anything else?', filesH: '📎 <b>Briefing files</b> (script, presentation, references)? Share them as a link (OneDrive, SharePoint or Google Drive) in the field above.',
     s5: 'Your details', nameL: 'Full name', emailL: 'Email', teamL: 'Team / department',
     mSmall: 'Media Center', mPick: 'Pick your time slot', mAll: 'Select whole day (morning + afternoon)', mOk: 'Confirm time',
-    send: 'Continue', sumEmpty: 'Pick what you need, date and time slot',
+    send: 'Send request', sending: 'Sending…', sumEmpty: 'Pick what you need, date and time slot',
     lead0: 'Please ask at least <b>5 working days</b> ahead.', leadS: 'For this request, ask at least <b>{n}</b> ahead (from <b>{d}</b>).',
     warnShort: 'This date is shorter notice than we usually need. You can still ask, but the team may suggest another date.',
     weekend: 'Weekend: the team will confirm if a crew is available.',
     missing: 'Missing: ', mType: 'what you need', mSize: 'event size', mLoc: 'location', mLocd: 'room or address', mDate: 'date and time slot',
     mTitle: 'project title', mName: 'your name', mEmail: 'valid email', mTeam: 'team / department',
-    okH: 'Almost done!', okP: 'We opened your request in Microsoft Forms with everything filled in. Check it and press <b>Submit</b> there. You get a confirmation email right after.',
-    okBtn: 'Open the form again', okBack: 'Back to my request', popup: 'Your browser blocked the new tab. Use the button below.',
+    okH: 'Request sent!', okP: 'Thank you! The Media Center team got your request. You will get a confirmation email in a few minutes, and another one once your date is confirmed.',
+    okBtn: 'Open the form', okBack: 'Send another request', sendErr: 'We could not send your request right now. Please try again in a moment, or use the Microsoft form (it opens already filled in):',
     months: ['January','February','March','April','May','June','July','August','September','October','November','December'],
     dow: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], dowL: ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
     wholeDay: 'Whole day', wd: 'working days', wk: 'weeks'
@@ -297,17 +301,17 @@ const T = {
     lgFree: 'anfragbar', lgShort: 'kurzfristig', sched: 'Media-Center-Kalender ansehen ↗', change: 'Ändern',
     altL: 'Alternativtermin', opt: '(optional)', s4: 'Zum Projekt', titleL: 'Projekt- / Veranstaltungstitel',
     descL: 'Beschreibung', descS: '(was aufgenommen wird, Format, beteiligte Personen)', delivL: 'Was soll geliefert werden?',
-    deadL: 'Liefertermin', linkL: 'Link zu Skript oder Briefing', notesL: 'Sonst noch etwas?', filesH: '📎 <b>Briefing-Dateien</b> (Skript, Präsentation, Referenzen)? Du kannst sie im nächsten Schritt im Microsoft-Formular hochladen.',
+    deadL: 'Liefertermin', linkL: 'Link zu Skript oder Briefing', notesL: 'Sonst noch etwas?', filesH: '📎 <b>Briefing-Dateien</b> (Skript, Präsentation, Referenzen)? Teile sie als Link (OneDrive, SharePoint oder Google Drive) im Feld oben.',
     s5: 'Deine Angaben', nameL: 'Vollständiger Name', emailL: 'E-Mail', teamL: 'Team / Abteilung',
     mSmall: 'Media Center', mPick: 'Zeitfenster wählen', mAll: 'Ganzen Tag wählen (Vormittag + Nachmittag)', mOk: 'Zeit bestätigen',
-    send: 'Weiter', sumEmpty: 'Wähle Art, Datum und Zeitfenster',
+    send: 'Anfrage senden', sending: 'Wird gesendet…', sumEmpty: 'Wähle Art, Datum und Zeitfenster',
     lead0: 'Bitte frag mindestens <b>5 Werktage</b> vorher an.', leadS: 'Für diese Anfrage mindestens <b>{n}</b> vorher (ab <b>{d}</b>).',
     warnShort: 'Dieser Termin ist kurzfristiger als üblich. Du kannst trotzdem anfragen, aber das Team schlägt eventuell einen anderen Termin vor.',
     weekend: 'Wochenende: Das Team bestätigt, ob jemand verfügbar ist.',
     missing: 'Es fehlt: ', mType: 'was du brauchst', mSize: 'Veranstaltungsgröße', mLoc: 'Ort', mLocd: 'Raum oder Adresse', mDate: 'Datum und Zeitfenster',
     mTitle: 'Projekttitel', mName: 'dein Name', mEmail: 'gültige E-Mail', mTeam: 'Team / Abteilung',
-    okH: 'Fast geschafft!', okP: 'Wir haben deine Anfrage in Microsoft Forms geöffnet, alles ist schon ausgefüllt. Prüfe sie und klicke dort auf <b>Senden</b>. Danach bekommst du eine Bestätigung per E-Mail.',
-    okBtn: 'Formular erneut öffnen', okBack: 'Zurück zur Anfrage', popup: 'Dein Browser hat den neuen Tab blockiert. Nutze den Button unten.',
+    okH: 'Anfrage gesendet!', okP: 'Danke! Das Media-Center-Team hat deine Anfrage erhalten. In wenigen Minuten bekommst du eine Bestätigung per E-Mail und eine weitere, sobald dein Termin bestätigt ist.',
+    okBtn: 'Formular öffnen', okBack: 'Weitere Anfrage senden', sendErr: 'Deine Anfrage konnte gerade nicht gesendet werden. Bitte versuche es gleich noch einmal oder nutze das Microsoft-Formular (es öffnet sich schon ausgefüllt):',
     months: ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],
     dow: ['So','Mo','Di','Mi','Do','Fr','Sa'], dowL: ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],
     wholeDay: 'Ganzer Tag', wd: 'Werktage', wk: 'Wochen'
@@ -457,7 +461,25 @@ function montarUrl() {
   return FORM_URL + '?' + p.toString().replace(/\+/g, '%20');
 }
 
-$('enviar').onclick = () => {
+// The same answers in the shape the flow reads (like Forms response details): text and choices as plain strings,
+// dates as yyyy-mm-dd, multi-select as a JSON array string.
+function montarDados() {
+  const d = {};
+  const txt = (q, v) => { v = String(v || '').trim(); if (v) d[Q[q]] = v; };
+  const many = (q, arr) => { if (arr.length) d[Q[q]] = JSON.stringify(arr); };
+  txt('lang', S.lang === 'de' ? 'Deutsch' : 'English');
+  txt('name', $('name').value); txt('email', $('email').value); txt('team', $('team').value);
+  txt('tipo', S.tipo); txt('size', S.size); txt('loc', S.loc); txt('locd', $('locd').value);
+  txt('date', S.data); many('slot', SLOTS.filter(s => S.slots.has(s.k)).map(s => s.v)); txt('alt', $('alt').value);
+  txt('title', $('title').value); txt('desc', $('desc').value);
+  many('deliv', DELIVS.filter(x => S.delivs.has(x.v)).map(x => x.v)); txt('deadline', $('deadline').value);
+  txt('link', $('link').value); txt('notes', $('notes').value);
+  d.website = $('website').value;
+  return d;
+}
+let enviando = false;
+
+$('enviar').onclick = async () => {
   $('err').classList.remove('on');
   const falta = [];
   if (!S.tipo) falta.push(t('mType'));
@@ -470,15 +492,28 @@ $('enviar').onclick = () => {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('email').value.trim())) falta.push(t('mEmail'));
   if (!$('team').value.trim()) falta.push(t('mTeam'));
   if (falta.length) return erro(t('missing') + falta.join(', ') + '.');
-  const url = montarUrl();
-  $('okLink').href = url;
-  const w = window.open(url, '_blank');
-  if (w) w.opener = null;
+  if (enviando) return;
+  enviando = true;
+  const btn = $('enviar');
+  btn.disabled = true; btn.textContent = t('sending');
+  let ok = false;
+  try {
+    const r = await fetch(SUBMIT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(montarDados()) });
+    ok = !!(await r.json()).ok;
+  } catch (e) { ok = false; }
+  enviando = false; btn.disabled = false; btn.textContent = t('send');
+  if (!ok) {
+    $('okLink').href = montarUrl();
+    erro(t('sendErr'));
+    const a = $('okLink').cloneNode(true); a.removeAttribute('id'); a.style.display = 'inline-flex'; a.style.marginTop = '10px';
+    $('err').appendChild(document.createElement('br')); $('err').appendChild(a);
+    return;
+  }
   $('form').style.display = 'none'; $('bar').style.display = 'none';
   $('ok').style.display = 'block'; window.scrollTo({ top: 0, behavior: 'smooth' });
-  $('okP').innerHTML = w ? t('okP') : t('popup');
+  $('okP').innerHTML = t('okP');
 };
-$('back').onclick = () => { $('ok').style.display = 'none'; $('form').style.display = ''; $('bar').style.display = ''; };
+$('back').onclick = () => { location.reload(); };
 
 render();
 </script>
