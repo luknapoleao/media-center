@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Media Center · Book the team | Constructor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Same layout as the EBAC studio page, Constructor palette: navy, blue, red square */
+  :root{
+    --night:#000f26; --night-2:#00204d; --ink:#0b1a33; --muted:#5f6b80; --line:#e3e7ee; --bg:#f4f6fa; --card:#fff; --soft:#f8f9fc;
+    --brand:#0066ff; --brand-d:#0050c8; --brand-50:#edf4ff; --brand-100:#d9e7ff;
+    --accent:#5ab0ff; --orange:#f0762b; --orange-50:#fff4ec; --red:#eb1700; --red-50:#fff1ef; --gray:#cdd3dd;
+    --r:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Rubik,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px 140px}
+  .hero{background:radial-gradient(120% 140% at 100% 0%,#0a4bb0 0%,var(--night-2) 38%,var(--night) 70%);color:#fff;padding:30px 0 70px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-60px;bottom:-80px;width:260px;height:260px;border-radius:50%;background:var(--brand);opacity:.28;filter:blur(40px)}
+  .hero .wrap{padding-bottom:0;position:relative;z-index:1}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .lockup{display:flex;align-items:center;gap:12px;font-weight:700}
+  .lockup .mc{font-size:20px;letter-spacing:.5px}
+  .lockup .x{color:#8fb3e6;font-weight:400}
+  .lockup .ctor{font-size:15px;font-weight:600;letter-spacing:.2px;display:flex;align-items:center;gap:6px}
+  .lockup .ctor::before{content:"";width:9px;height:9px;background:var(--red);display:inline-block}
+  .lang{display:flex;background:rgba(255,255,255,.1);border-radius:999px;padding:3px}
+  .lang button{border:0;background:none;color:#cfe0fb;font:600 12px Rubik,system-ui,sans-serif;padding:6px 11px;border-radius:999px;cursor:pointer;letter-spacing:.5px}
+  .lang button[aria-pressed="true"]{background:#fff;color:var(--night-2)}
+  .tag{display:inline-block;margin-top:22px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#a9c6f0;font-weight:600}
+  h1{font-size:34px;line-height:1.12;margin:8px 0 10px;font-weight:800;letter-spacing:-.5px}
+  h1 span{color:var(--accent)}
+  .hero p{margin:0;color:#cfdcf0;font-size:15px;line-height:1.55;max-width:540px}
+  main{margin-top:-44px;position:relative;z-index:2}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,15,38,.04)}
+  .card h2{font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:700;display:flex;align-items:center;gap:10px}
+  .card h2 b{width:26px;height:26px;border-radius:8px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:13px}
+  .seg{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font:500 14px Rubik,system-ui,sans-serif;color:var(--ink);cursor:pointer;transition:.15s}
+  .chip:hover{border-color:var(--brand)}
+  .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .chip.big{padding:14px 20px;font-size:15px;font-weight:600;border-radius:14px}
+  .sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+  @media(max-width:560px){.sizes{grid-template-columns:1fr}}
+  label.f{display:block;font-size:13px;font-weight:600;margin:16px 0 6px}
+  label.f small{font-weight:400;color:var(--muted)}
+  input[type=text],input[type=email],input[type=url],input[type=date],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:15px Rubik,system-ui,sans-serif;color:var(--ink);background:#fff;outline:none;transition:.15s}
+  input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 4px var(--brand-50)}
+  textarea{min-height:96px;resize:vertical}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  @media(max-width:560px){.row2{grid-template-columns:1fr} h1{font-size:28px}}
+  /* calendar */
+  .calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .calhead strong{font-size:17px;font-weight:600}
+  .nav{border:1.5px solid var(--line);background:#fff;width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:18px;color:var(--ink)}
+  .nav:disabled{opacity:.35;cursor:default}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .dow{font-size:11px;color:var(--muted);text-align:center;font-weight:600;text-transform:uppercase;padding:4px 0}
+  .day{aspect-ratio:1/1;border-radius:12px;border:1.5px solid transparent;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font:600 15px Rubik,system-ui,sans-serif;color:var(--ink);cursor:pointer;transition:.12s;padding:0;position:relative}
+  .day:hover:not(:disabled){border-color:var(--brand)}
+  .day:disabled{background:transparent;color:#c5cbd6;cursor:default}
+  .day.livre{background:var(--brand-50)}
+  .day.cedo{background:var(--orange-50)}
+  .day.sel{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .day.alt{box-shadow:inset 0 0 0 2px var(--orange)}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:12px;color:var(--muted);align-items:center}
+  .legend span{display:flex;align-items:center;gap:6px}
+  .legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .legend a{margin-left:auto;color:var(--brand);font-weight:600;text-decoration:none}
+  .escolha{margin-top:16px;border-top:1px solid var(--line);padding-top:16px;display:none;align-items:center;justify-content:space-between;gap:12px}
+  .escolha.on{display:flex}
+  .escolha div{font-size:15px} .escolha div b{display:block;font-size:16px}
+  .link{background:none;border:0;color:var(--brand);font:600 14px Rubik,system-ui,sans-serif;cursor:pointer;padding:0}
+  .hint{font-size:13px;color:var(--muted);margin:0 0 12px;line-height:1.5}
+  .hint b{color:var(--ink)}
+  /* slots */
+  .t{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  @media(max-width:480px){.t{grid-template-columns:1fr}}
+  .tb{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:#fff;text-align:left;cursor:pointer;font:inherit;color:inherit;transition:.12s}
+  .tb strong{display:block;font-size:15px;font-weight:600}
+  .tb em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:4px}
+  .tb[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-50);box-shadow:0 0 0 3px var(--brand-50)}
+  .sz strong{font-size:16px}
+  .sz em{line-height:1.45}
+  .sz .st{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;margin-top:8px;background:var(--brand-100);color:var(--brand-d)}
+  /* day sheet */
+  .modal{position:fixed;inset:0;background:rgba(0,15,38,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+  .modal.on{display:flex}
+  .sheet{background:#fff;border-radius:22px;width:100%;max-width:560px;max-height:88vh;overflow:auto;padding:22px;box-shadow:0 20px 60px rgba(0,15,38,.35);animation:up .18s ease-out}
+  @keyframes up{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+  @media(max-width:560px){.modal{align-items:flex-end;padding:0}.sheet{border-radius:22px 22px 0 0;max-height:92vh}}
+  .mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}
+  .mhead small{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .mhead h3{margin:4px 0 0;font-size:22px;font-weight:700}
+  .xbtn{border:0;background:var(--soft);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:16px;color:var(--ink);flex:none}
+  .sheet h4{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin:20px 0 10px;font-weight:700}
+  .warn{background:var(--orange-50);border:1.5px solid #ffd3b4;color:#7a3409;border-radius:12px;padding:12px 14px;font-size:14px;margin-top:12px;line-height:1.5}
+  .full{width:100%;margin-top:18px}
+  /* submit bar */
+  .bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:10}
+  .bar .in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .bar .sum{flex:1;min-width:0;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar .sum b{color:var(--ink)}
+  .btn{background:var(--brand);color:#fff;border:0;border-radius:12px;padding:14px 22px;font:600 15px Rubik,system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:.15s}
+  .btn:hover{background:var(--brand-d)} .btn:disabled{background:#b3bccb;cursor:default}
+  .err{background:var(--red-50);color:#a31000;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:14px;display:none}
+  .err.on{display:block}
+  .ok{display:none;text-align:center;padding:40px 22px}
+  .ok .ic{width:72px;height:72px;border-radius:50%;background:var(--brand-100);color:var(--brand-d);display:grid;place-items:center;font-size:34px;margin:0 auto 18px}
+  .ok h3{font-size:24px;margin:0 0 8px}
+  .ok p{color:var(--muted);line-height:1.6;margin:0 auto;max-width:460px}
+  .ok .btn{display:inline-block;margin-top:20px;text-decoration:none}
+  .rodape{text-align:center;font-size:12px;color:var(--muted);margin-top:22px}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+  <div class="top">
+    <div class="lockup"><span class="mc">Media Center</span><span class="x">×</span><span class="ctor">Constructor</span></div>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="de" aria-pressed="false">DE</button></div>
+  </div>
+  <div class="tag" data-t="tag"></div>
+  <h1 data-t="h1"></h1>
+  <p data-t="lead"></p>
+</div></div>
+
+<div class="wrap">
+<main id="form">
+  <div class="err" id="err"></div>
+
+  <section class="card">
+    <h2><b>1</b> <span data-t="s1"></span></h2>
+    <div class="seg" id="tipos"></div>
+    <div id="boxSize" style="display:none">
+      <label class="f" data-t="sizeL"></label>
+      <div class="sizes" id="sizes"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><b>2</b> <span data-t="s2"></span></h2>
+    <div class="seg" id="locais"></div>
+    <div id="boxLoc" style="display:none">
+      <label class="f" for="locd" data-t="locdL"></label>
+      <input type="text" id="locd" maxlength="200">
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><b>3</b> <span data-t="s3"></span></h2>
+    <p class="hint" id="leadHint"></p>
+    <div id="cal"></div>
+    <div class="legend">
+      <span><i style="background:var(--brand)"></i><span data-t="lgFree"></span></span>
+      <span><i style="background:var(--orange)"></i><span data-t="lgShort"></span></span>
+      <a id="schedLink" target="_blank" rel="noopener" data-t="sched"></a>
+    </div>
+    <div class="escolha" id="escolha">
+      <div id="escolhaTxt"></div>
+      <button class="link" type="button" id="alterar" data-t="change"></button>
+    </div>
+    <label class="f" for="alt"><span data-t="altL"></span> <small data-t="opt"></small></label>
+    <input type="date" id="alt">
+  </section>
+
+  <section class="card">
+    <h2><b>4</b> <span data-t="s4"></span></h2>
+    <label class="f" for="title" style="margin-top:0" data-t="titleL"></label>
+    <input type="text" id="title" maxlength="150">
+    <label class="f" for="desc"><span data-t="descL"></span> <small data-t="descS"></small></label>
+    <textarea id="desc" maxlength="2000"></textarea>
+    <label class="f" data-t="delivL"></label>
+    <div class="seg" id="delivs"></div>
+    <div class="row2">
+      <div><label class="f" for="deadline"><span data-t="deadL"></span> <small data-t="opt"></small></label><input type="date" id="deadline"></div>
+      <div><label class="f" for="link"><span data-t="linkL"></span> <small data-t="opt"></small></label><input type="url" id="link" maxlength="500" placeholder="https://"></div>
+    </div>
+    <label class="f" for="notes"><span data-t="notesL"></span> <small data-t="opt"></small></label>
+    <textarea id="notes" maxlength="1500" style="min-height:70px"></textarea>
+  </section>
+
+  <section class="card">
+    <h2><b>5</b> <span data-t="s5"></span></h2>
+    <div class="row2">
+      <div><label class="f" for="name" style="margin-top:0" data-t="nameL"></label><input type="text" id="name" maxlength="100" autocomplete="name"></div>
+      <div><label class="f" for="email" style="margin-top:0" data-t="emailL"></label><input type="email" id="email" maxlength="150" autocomplete="email"></div>
+    </div>
+    <label class="f" for="team" data-t="teamL"></label>
+    <input type="text" id="team" maxlength="120">
+  </section>
+  <div class="rodape">Media Center × Constructor University</div>
+</main>
+
+<section class="card ok" id="ok">
+  <div class="ic">↗</div>
+  <h3 data-t="okH"></h3>
+  <p id="okP" data-t="okP"></p>
+  <a class="btn" id="okLink" target="_blank" rel="noopener" data-t="okBtn"></a>
+  <p style="margin-top:18px"><button class="link" id="back" data-t="okBack"></button></p>
+</section>
+</div>
+
+<!-- day sheet -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitulo">
+    <div class="mhead">
+      <div><small data-t="mSmall"></small><h3 id="mTitulo"></h3></div>
+      <button class="xbtn" id="mFechar" aria-label="Close">✕</button>
+    </div>
+    <div id="mWarn"></div>
+    <h4 data-t="mPick"></h4>
+    <div class="t" id="mTurnos"></div>
+    <button class="link" id="mDiaTodo" type="button" style="margin-top:12px" data-t="mAll"></button>
+    <button class="btn full" id="mOk" type="button" data-t="mOk"></button>
+  </div>
+</div>
+
+<div class="bar" id="bar"><div class="in">
+  <div class="sum" id="sum"></div>
+  <button class="btn" id="enviar" type="button" data-t="send"></button>
+</div></div>
+
+<script>
+// ---------- config: Microsoft Form + published Outlook calendar ----------
+const FORM_ID = 'X8S0YyCLME6Fqt3P5RrdvO9PdRv0UjpKqYAP_AR8jMRUMkU3M0VaWjNDQkk1OEdDT0xEMzQ0WTRVMi4u';
+const FORM_URL = 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx';
+const SCHEDULE_URL = 'https://outlook.office365.com/owa/calendar/48f9d88179fa4fdd8535f3847a405ba9@constructor.org/c5fcabe8ca9c41ea984ee246c6deb0f010009343853275809352/calendar.html';
+const Q = {
+  lang: 'r3b5c804354d849dfa5e7e3ee922b5f6e', name: 'rb009d76a593043af974cebf0aaad90cb', email: 'r534b97aa80c942eeaec7e00071870f87',
+  team: 'r5d03d519dc0c4b70bdd2a5e34cd39e9f', tipo: 'r08ce4c9093b94342b1a89b1211934074', size: 'rcf30f1b5f4824d6c838e39de3d21a863',
+  loc: 'r7d89986bd7f9441a88fd90ad58e7f3ff', locd: 'ra93ab08186594b39beb3f28ca5f1c857', date: 'r2c356a50648348c3b0fedba92a454d5c',
+  slot: 'r79c15d254b574166bdee746749eca92b', alt: 'r956465d744ee42169bf52112cdf77ae9', title: 'r7c44b73f252641baac7dfc6eeea85e24',
+  desc: 'r2060328b061a4150999a19389277685a', deliv: 'r55aacc51b2bd4a5187a41832fecb699c', deadline: 'r00ce30695b184b9d90acbd33b9e1fb67',
+  link: 'r3735045982c5494aa4116fb40b4bf848', notes: 'rafff10558b7b4271a3ca8e0de68b9092'
+};
+// Values must match the form's option text exactly.
+const TIPOS = [
+  { v: 'Course recording', ic: '🎓', de: 'Kursaufnahme' }, { v: 'Event', ic: '🎤', de: 'Veranstaltung' },
+  { v: 'Livestream', ic: '📡', de: 'Livestream' }, { v: 'External shoot', ic: '🎥', de: 'Externer Dreh' },
+  { v: 'Podcast', ic: '🎙️', de: 'Podcast' }, { v: 'Other', ic: '✳️', de: 'Sonstiges' }
+];
+const SIZES = [
+  { k: 'S', days: 5, v: 'Small: up to 30 people, 1 camera, basic audio, 1 crew member (book at least 5 working days ahead)',
+    en: ['Small', 'Up to 30 people · 1 camera · basic audio · 1 crew member', '5 working days ahead'],
+    de: ['Klein', 'Bis 30 Personen · 1 Kamera · Basis-Audio · 1 Person im Team', '5 Werktage vorher'] },
+  { k: 'M', days: 10, v: 'Medium: 30 to 150 people, 2 cameras, wireless mics, optional livestream, 2-3 crew (book at least 2 weeks ahead)',
+    en: ['Medium', '30–150 people · 2 cameras · wireless mics · optional livestream · 2–3 crew', '2 weeks ahead'],
+    de: ['Mittel', '30–150 Personen · 2 Kameras · Funkmikros · optional Livestream · 2–3 Personen', '2 Wochen vorher'] },
+  { k: 'L', days: 20, v: 'Large: 150+ people, multi-camera, stage sound, livestream, 4+ crew (book at least 4 weeks ahead)',
+    en: ['Large', '150+ people · multi-camera · stage sound · livestream · 4+ crew', '4 weeks ahead'],
+    de: ['Groß', '150+ Personen · Mehrkamera · Bühnenton · Livestream · 4+ Personen', '4 Wochen vorher'] }
+];
+const LOCS = [
+  { v: 'Media Center studio', ic: '🎬', de: 'Media-Center-Studio' }, { v: 'Other room on campus', ic: '🏛️', de: 'Anderer Raum auf dem Campus' },
+  { v: 'External location', ic: '📍', de: 'Externer Ort' }
+];
+const SLOTS = [
+  { k: 'M', v: 'Morning (09:00-13:00)', en: 'Morning', de: 'Vormittag', h: '09:00–13:00' },
+  { k: 'A', v: 'Afternoon (13:00-18:00)', en: 'Afternoon', de: 'Nachmittag', h: '13:00–18:00' },
+  { k: 'E', v: 'Evening (18:00-21:00)', en: 'Evening', de: 'Abend', h: '18:00–21:00' }
+];
+const DELIVS = [
+  { v: 'Raw footage', de: 'Rohmaterial' }, { v: 'Edited video', de: 'Geschnittenes Video' },
+  { v: 'Short clips for social media', de: 'Kurze Clips für Social Media' }, { v: 'Livestream', de: 'Livestream' }, { v: 'Photos', de: 'Fotos' }
+];
+
+const T = {
+  en: {
+    tag: 'Media Center booking', h1: 'Book the <span>Media Center</span>', lead: 'Tell us what you need, pick a date and time slot, and add the details. You confirm on the Microsoft form, and the team replies by email.',
+    s1: 'What do you need?', sizeL: 'Event size', s2: 'Where?', locdL: 'Room or full address', s3: 'When?',
+    lgFree: 'available to request', lgShort: 'short notice', sched: 'See Media Center schedule ↗', change: 'Change',
+    altL: 'Alternative date', opt: '(optional)', s4: 'About the project', titleL: 'Project / event title',
+    descL: 'Description', descS: '(what will be recorded, format, people involved)', delivL: 'Deliverables',
+    deadL: 'Delivery deadline', linkL: 'Link to script or briefing', notesL: 'Anything else?',
+    s5: 'Your details', nameL: 'Full name', emailL: 'Email', teamL: 'Team / department',
+    mSmall: 'Media Center', mPick: 'Pick your time slot', mAll: 'Select whole day (morning + afternoon)', mOk: 'Confirm time',
+    send: 'Continue', sumEmpty: 'Pick what you need, date and time slot',
+    lead0: 'Please ask at least <b>5 working days</b> ahead.', leadS: 'For this request, ask at least <b>{n}</b> ahead (from <b>{d}</b>).',
+    warnShort: 'This date is shorter notice than we usually need. You can still ask, but the team may suggest another date.',
+    weekend: 'Weekend: the team will confirm if a crew is available.',
+    missing: 'Missing: ', mType: 'what you need', mSize: 'event size', mLoc: 'location', mLocd: 'room or address', mDate: 'date and time slot',
+    mTitle: 'project title', mName: 'your name', mEmail: 'valid email', mTeam: 'team / department',
+    okH: 'Almost done!', okP: 'We opened your request in Microsoft Forms with everything filled in. Check it and press <b>Submit</b> there. You get a confirmation email right after.',
+    okBtn: 'Open the form again', okBack: 'Back to my request', popup: 'Your browser blocked the new tab. Use the button below.',
+    months: ['January','February','March','April','May','June','July','August','September','October','November','December'],
+    dow: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], dowL: ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+    wholeDay: 'Whole day', wd: 'working days', wk: 'weeks'
+  },
+  de: {
+    tag: 'Media-Center-Buchung', h1: 'Das <span>Media Center</span> buchen', lead: 'Sag uns, was du brauchst, wähle Datum und Zeitfenster und ergänze die Details. Du bestätigst im Microsoft-Formular, das Team antwortet per E-Mail.',
+    s1: 'Was brauchst du?', sizeL: 'Veranstaltungsgröße', s2: 'Wo?', locdL: 'Raum oder vollständige Adresse', s3: 'Wann?',
+    lgFree: 'anfragbar', lgShort: 'kurzfristig', sched: 'Media-Center-Kalender ansehen ↗', change: 'Ändern',
+    altL: 'Alternativtermin', opt: '(optional)', s4: 'Zum Projekt', titleL: 'Projekt- / Veranstaltungstitel',
+    descL: 'Beschreibung', descS: '(was aufgenommen wird, Format, beteiligte Personen)', delivL: 'Was soll geliefert werden?',
+    deadL: 'Liefertermin', linkL: 'Link zu Skript oder Briefing', notesL: 'Sonst noch etwas?',
+    s5: 'Deine Angaben', nameL: 'Vollständiger Name', emailL: 'E-Mail', teamL: 'Team / Abteilung',
+    mSmall: 'Media Center', mPick: 'Zeitfenster wählen', mAll: 'Ganzen Tag wählen (Vormittag + Nachmittag)', mOk: 'Zeit bestätigen',
+    send: 'Weiter', sumEmpty: 'Wähle Art, Datum und Zeitfenster',
+    lead0: 'Bitte frag mindestens <b>5 Werktage</b> vorher an.', leadS: 'Für diese Anfrage mindestens <b>{n}</b> vorher (ab <b>{d}</b>).',
+    warnShort: 'Dieser Termin ist kurzfristiger als üblich. Du kannst trotzdem anfragen, aber das Team schlägt eventuell einen anderen Termin vor.',
+    weekend: 'Wochenende: Das Team bestätigt, ob jemand verfügbar ist.',
+    missing: 'Es fehlt: ', mType: 'was du brauchst', mSize: 'Veranstaltungsgröße', mLoc: 'Ort', mLocd: 'Raum oder Adresse', mDate: 'Datum und Zeitfenster',
+    mTitle: 'Projekttitel', mName: 'dein Name', mEmail: 'gültige E-Mail', mTeam: 'Team / Abteilung',
+    okH: 'Fast geschafft!', okP: 'Wir haben deine Anfrage in Microsoft Forms geöffnet, alles ist schon ausgefüllt. Prüfe sie und klicke dort auf <b>Senden</b>. Danach bekommst du eine Bestätigung per E-Mail.',
+    okBtn: 'Formular erneut öffnen', okBack: 'Zurück zur Anfrage', popup: 'Dein Browser hat den neuen Tab blockiert. Nutze den Button unten.',
+    months: ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],
+    dow: ['So','Mo','Di','Mi','Do','Fr','Sa'], dowL: ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],
+    wholeDay: 'Ganzer Tag', wd: 'Werktage', wk: 'Wochen'
+  }
+};
+
+const S = { lang: /^de\b/i.test(navigator.language) ? 'de' : 'en', tipo: '', size: '', loc: '', delivs: new Set(), data: null, slots: new Set(), mes: null };
+const M = { data: null, slots: new Set() };
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const t = k => T[S.lang][k];
+
+// ---------- dates ----------
+const hoje = (() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; })();
+function chave(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function deChave(k) { const p = k.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function maisUteis(d, n) { const x = new Date(d); while (n > 0) { x.setDate(x.getDate() + 1); if (x.getDay() % 6) n--; } return x; }
+function leadDias() { const s = SIZES.find(z => z.v === S.size); return s ? s.days : 5; }
+function minData() { return maisUteis(hoje, leadDias()); }
+function dataLonga(k) {
+  const d = deChave(k);
+  return S.lang === 'de' ? `${t('dowL')[d.getDay()]}, ${d.getDate()}. ${t('months')[d.getMonth()]}` : `${t('dowL')[d.getDay()]}, ${d.getDate()} ${t('months')[d.getMonth()]}`;
+}
+const LIMITE = new Date(hoje.getFullYear(), hoje.getMonth() + 12, 1);
+
+// ---------- chips ----------
+function chips(el, opcoes, rotulo, ativo, aoClicar, big) {
+  el.innerHTML = '';
+  opcoes.forEach(o => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip' + (big ? ' big' : ''); b.textContent = rotulo(o);
+    b.setAttribute('aria-pressed', ativo(o));
+    b.onclick = () => { aoClicar(o); render(); };
+    el.appendChild(b);
+  });
+}
+function render() {
+  document.documentElement.lang = S.lang;
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === S.lang));
+  document.querySelectorAll('[data-t]').forEach(el => { const v = t(el.dataset.t); if (v != null) el.innerHTML = v; });
+  chips($('tipos'), TIPOS, o => o.ic + ' ' + (S.lang === 'de' ? o.de : o.v), o => S.tipo === o.v, o => { S.tipo = o.v; if (o.v !== 'Event') S.size = ''; }, true);
+  $('boxSize').style.display = S.tipo === 'Event' ? 'block' : 'none';
+  $('sizes').innerHTML = SIZES.map(z => { const L = z[S.lang]; return `<button type="button" class="tb sz" data-v="${esc(z.v)}" aria-pressed="${S.size === z.v}"><strong>${L[0]}</strong><em>${L[1]}</em><span class="st">${L[2]}</span></button>`; }).join('');
+  $('sizes').querySelectorAll('.tb').forEach(b => b.onclick = () => { S.size = b.dataset.v; render(); });
+  chips($('locais'), LOCS, o => o.ic + ' ' + (S.lang === 'de' ? o.de : o.v), o => S.loc === o.v, o => { S.loc = o.v; }, true);
+  $('boxLoc').style.display = S.loc && S.loc !== 'Media Center studio' ? 'block' : 'none';
+  chips($('delivs'), DELIVS, o => S.lang === 'de' ? o.de : o.v, o => S.delivs.has(o.v), o => { S.delivs.has(o.v) ? S.delivs.delete(o.v) : S.delivs.add(o.v); });
+  const n = leadDias(), md = minData();
+  const nTxt = n >= 10 ? (n / 5) + ' ' + t('wk') : n + ' ' + t('wd');
+  $('leadHint').innerHTML = S.size ? t('leadS').replace('{n}', nTxt).replace('{d}', esc(dataLonga(chave(md)))) : t('lead0');
+  $('schedLink').href = SCHEDULE_URL;
+  $('alt').min = $('deadline').min = chave(hoje);
+  desenharCal(); desenharEscolha(); resumo();
+}
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => { S.lang = b.dataset.l; render(); });
+
+// ---------- calendar ----------
+function desenharCal() {
+  if (!S.mes) S.mes = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
+  const m = S.mes, ano = m.getFullYear(), mes = m.getMonth(), md = minData();
+  const podeVoltar = ano * 12 + mes > hoje.getFullYear() * 12 + hoje.getMonth();
+  const podeIr = new Date(ano, mes + 1, 1) < LIMITE;
+  let h = `<div class="calhead"><button class="nav" id="prev" ${podeVoltar ? '' : 'disabled'} aria-label="‹">‹</button>` +
+    `<strong>${t('months')[mes]} ${ano}</strong><button class="nav" id="next" ${podeIr ? '' : 'disabled'} aria-label="›">›</button></div><div class="grid">`;
+  const ordem = [1, 2, 3, 4, 5, 6, 0]; // week starts Monday
+  ordem.forEach(d => h += `<div class="dow">${t('dow')[d]}</div>`);
+  const primeiro = (new Date(ano, mes, 1).getDay() + 6) % 7;
+  for (let i = 0; i < primeiro; i++) h += '<div></div>';
+  const nDias = new Date(ano, mes + 1, 0).getDate();
+  const altK = $('alt').value;
+  for (let dd = 1; dd <= nDias; dd++) {
+    const d = new Date(ano, mes, dd), k = chave(d);
+    if (d <= hoje) { h += `<button class="day" disabled>${dd}</button>`; continue; }
+    const cls = d < md ? 'cedo' : 'livre';
+    h += `<button class="day ${cls} ${S.data === k ? 'sel' : ''} ${altK === k ? 'alt' : ''}" data-k="${k}">${dd}</button>`;
+  }
+  $('cal').innerHTML = h + '</div>';
+  $('prev').onclick = () => { S.mes = new Date(ano, mes - 1, 1); desenharCal(); };
+  $('next').onclick = () => { S.mes = new Date(ano, mes + 1, 1); desenharCal(); };
+  $('cal').querySelectorAll('.day[data-k]').forEach(b => b.onclick = () => abrirDia(b.dataset.k));
+}
+$('alt').onchange = desenharCal;
+
+// ---------- day sheet ----------
+function abrirDia(k) {
+  M.data = k; M.slots = new Set(S.data === k ? [...S.slots] : []);
+  const d = deChave(k);
+  $('mTitulo').textContent = dataLonga(k);
+  const avisos = [];
+  if (d < minData()) avisos.push(t('warnShort'));
+  if (!(d.getDay() % 6)) avisos.push(t('weekend'));
+  $('mWarn').innerHTML = avisos.map(a => `<div class="warn">⚠️ ${a}</div>`).join('');
+  desenharSlots();
+  $('modal').classList.add('on'); $('modal').setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => $('mFechar').focus(), 50);
+}
+function desenharSlots() {
+  $('mTurnos').innerHTML = SLOTS.map(s => `<button type="button" class="tb" data-k="${s.k}" aria-pressed="${M.slots.has(s.k)}"><strong>${s[S.lang]}</strong><em>${s.h}</em></button>`).join('');
+  $('mTurnos').querySelectorAll('.tb').forEach(b => b.onclick = () => {
+    const k = b.dataset.k; M.slots.has(k) ? M.slots.delete(k) : M.slots.add(k); b.setAttribute('aria-pressed', M.slots.has(k));
+    $('mOk').disabled = !M.slots.size;
+  });
+  $('mOk').disabled = !M.slots.size;
+}
+function fecharDia() { $('modal').classList.remove('on'); $('modal').setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+$('mFechar').onclick = fecharDia;
+$('modal').onclick = e => { if (e.target === $('modal')) fecharDia(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharDia(); });
+$('mDiaTodo').onclick = () => { M.slots = new Set(['M', 'A']); desenharSlots(); };
+$('mOk').onclick = () => { S.data = M.data; S.slots = new Set(M.slots); fecharDia(); desenharCal(); desenharEscolha(); resumo(); };
+$('alterar').onclick = () => S.data && abrirDia(S.data);
+function periodo() {
+  const m = S.slots.has('M'), a = S.slots.has('A'), e = S.slots.has('E');
+  if (m && a) return t('wholeDay') + (e ? ' + ' + SLOTS[2][S.lang] : '');
+  return SLOTS.filter(s => S.slots.has(s.k)).map(s => `${s[S.lang]} (${s.h})`).join(' + ');
+}
+function desenharEscolha() {
+  const box = $('escolha');
+  if (!S.data || !S.slots.size) { box.classList.remove('on'); return; }
+  box.classList.add('on');
+  $('escolhaTxt').innerHTML = `<b>${esc(dataLonga(S.data))}</b>${esc(periodo())}`;
+}
+
+// ---------- summary and submit ----------
+function resumo() {
+  if (!S.data || !S.slots.size) { $('sum').textContent = t('sumEmpty'); return; }
+  const d = deChave(S.data), tipo = TIPOS.find(x => x.v === S.tipo);
+  $('sum').innerHTML = `<b>${t('dow')[d.getDay()]} ${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}</b> · ${esc(periodo())}${tipo ? ' · ' + esc(S.lang === 'de' ? tipo.de : tipo.v) : ''}`;
+}
+function erro(msg) { const e = $('err'); e.textContent = msg; e.classList.add('on'); e.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+
+// Forms pre-fill format: text as is; choice and date as a JSON string; multi-select as a JSON string of a JSON array.
+function montarUrl() {
+  const p = new URLSearchParams({ id: FORM_ID });
+  const txt = (q, v) => { v = String(v || '').trim(); if (v) p.set(Q[q], v); };
+  const one = (q, v) => { if (v) p.set(Q[q], JSON.stringify(v)); };
+  const many = (q, arr) => { if (arr.length) p.set(Q[q], JSON.stringify(JSON.stringify(arr))); };
+  one('lang', S.lang === 'de' ? 'Deutsch' : 'English');
+  txt('name', $('name').value); txt('email', $('email').value); txt('team', $('team').value);
+  one('tipo', S.tipo); one('size', S.size); one('loc', S.loc); txt('locd', $('locd').value);
+  one('date', S.data); many('slot', SLOTS.filter(s => S.slots.has(s.k)).map(s => s.v)); one('alt', $('alt').value);
+  txt('title', $('title').value); txt('desc', $('desc').value);
+  many('deliv', DELIVS.filter(d => S.delivs.has(d.v)).map(d => d.v)); one('deadline', $('deadline').value);
+  txt('link', $('link').value); txt('notes', $('notes').value);
+  return FORM_URL + '?' + p.toString().replace(/\+/g, '%20');
+}
+
+$('enviar').onclick = () => {
+  $('err').classList.remove('on');
+  const falta = [];
+  if (!S.tipo) falta.push(t('mType'));
+  if (S.tipo === 'Event' && !S.size) falta.push(t('mSize'));
+  if (!S.loc) falta.push(t('mLoc'));
+  if (S.loc && S.loc !== 'Media Center studio' && !$('locd').value.trim()) falta.push(t('mLocd'));
+  if (!S.data || !S.slots.size) falta.push(t('mDate'));
+  if (!$('title').value.trim()) falta.push(t('mTitle'));
+  if (!$('name').value.trim()) falta.push(t('mName'));
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('email').value.trim())) falta.push(t('mEmail'));
+  if (!$('team').value.trim()) falta.push(t('mTeam'));
+  if (falta.length) return erro(t('missing') + falta.join(', ') + '.');
+  const url = montarUrl();
+  $('okLink').href = url;
+  const w = window.open(url, '_blank');
+  if (w) w.opener = null;
+  $('form').style.display = 'none'; $('bar').style.display = 'none';
+  $('ok').style.display = 'block'; window.scrollTo({ top: 0, behavior: 'smooth' });
+  $('okP').innerHTML = w ? t('okP') : t('popup');
+};
+$('back').onclick = () => { $('ok').style.display = 'none'; $('form').style.display = ''; $('bar').style.display = ''; };
+
+render();
+</script>
+</body>
+</html>
